@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Stars Hub - Thế giới Siêu sao Bóng đá</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Trang web khám phá, tìm kiếm và so sánh chỉ số của các siêu sao bóng đá thế giới. Hỗ trợ tiếng Việt, Anh và Hàn. Hướng dẫn chi tiết cách tải web lên GitHub.">
+    <meta name="keywords" content="bóng đá, cầu thủ, so sánh cầu thủ, messi, ronaldo, son heung-min, github pages, đa ngôn ngữ">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Radial Background Glows -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- Header Navigation -->
+    <header id="main-header">
+        <div class="logo">
+            <i class="fa-solid fa-circle-play"></i>
+            <span data-i18n="logo-text">Stars Hub</span>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#hero" data-i18n="nav-home">Trang chủ</a></li>
+                <li><a href="#players" data-i18n="nav-players">Cầu thủ</a></li>
+                <li><a href="#compare" data-i18n="nav-compare">So sánh</a></li>
+                <li><a href="#github-guide" data-i18n="nav-guide">Hướng dẫn GitHub</a></li>
+            </ul>
+            <!-- Language Selector -->
+            <div class="lang-selector-container">
+                <button class="lang-btn" id="lang-select-btn">
+                    <i class="fa-solid fa-globe"></i>
+                    <span id="current-lang-text">Tiếng Việt</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i>
+                </button>
+                <div class="lang-dropdown" id="lang-dropdown">
+                    <button class="lang-option active" data-lang="vi">Tiếng Việt</button>
+                    <button class="lang-option" data-lang="en">English</button>
+                    <button class="lang-option" data-lang="ko">한국어</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container hero-content">
+            <span class="hero-badge" data-i18n="hero-badge">Cơ sở dữ liệu bóng đá đỉnh cao</span>
+            <h1 data-i18n="hero-title">Khám phá và So sánh các Siêu sao Bóng đá hàng đầu</h1>
+            <p data-i18n="hero-subtitle">Tra cứu thông tin, phân tích chỉ số kỹ thuật chi tiết của các huyền thoại và ngôi sao đương đại hàng đầu thế giới.</p>
+            
+            <!-- Glow Search Box -->
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Tìm kiếm cầu thủ (ví dụ: Messi, Ronaldo, Son...)" data-i18n-placeholder="search-placeholder">
+                    <button class="search-btn" id="search-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Players Showcase Section -->
+    <section id="players" class="container" style="padding-bottom: 5rem;">
+        <div class="section-title">
+            <h2 data-i18n="players-title">Ngôi đền của các huyền thoại</h2>
+            <p data-i18n="players-subtitle">Bộ sưu tập các cầu thủ xuất sắc nhất thế giới với các thông tin chi tiết</p>
+        </div>
+
+        <!-- Position Filters -->
+        <div class="filters-container" id="filters-container">
+            <button class="filter-btn active" data-filter="all" data-i18n="filter-all">Tất cả</button>
+            <button class="filter-btn" data-filter="FW" data-i18n="filter-fw">Tiền đạo (FW)</button>
+            <button class="filter-btn" data-filter="MF" data-i18n="filter-mf">Tiền vệ (MF)</button>
+            <button class="filter-btn" data-filter="DF" data-i18n="filter-df">Hậu vệ (DF)</button>
+            <button class="filter-btn" data-filter="GK" data-i18n="filter-gk">Thủ môn (GK)</button>
+        </div>
+
+        <!-- Players Grid -->
+        <div class="players-grid" id="players-grid">
+            <!-- Dynamic Player Cards will be rendered here by script.js -->
+        </div>
+    </section>
+
+    <!-- Player Comparison Section -->
+    <section id="compare" class="comparison-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="compare-title">So sánh Chỉ số Đối đầu</h2>
+                <p data-i18n="compare-subtitle">Lựa chọn 2 cầu thủ để so sánh trực quan các chỉ số kỹ thuật quan trọng</p>
+            </div>
+
+            <div class="comparison-box">
+                <!-- Dropdown Selector Grid -->
+                <div class="selector-grid">
+                    <div class="player-selector-wrap">
+                        <label for="player-select-1" data-i18n="compare-player-1">Cầu thủ thứ nhất</label>
+                        <select id="player-select-1" class="player-select">
+                            <!-- Options populated by JS -->
+                        </select>
+                    </div>
+
+                    <div class="vs-divider">VS</div>
+
+                    <div class="player-selector-wrap">
+                        <label for="player-select-2" data-i18n="compare-player-2">Cầu thủ thứ hai</label>
+                        <select id="player-select-2" class="player-select">
+                            <!-- Options populated by JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Comparison Dynamic Chart -->
+                <div class="comparison-chart-container" id="compare-chart">
+                    <!-- Dynamic chart rows rendered by script.js -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GitHub Upload Guide Section -->
+    <section id="github-guide" class="guide-section container">
+        <div class="section-title">
+            <h2 data-i18n="guide-title">Hướng dẫn Tải lên GitHub & Host Web miễn phí</h2>
+            <p data-i18n="guide-subtitle">Đưa dự án này của bạn lên internet hoàn toàn miễn phí bằng GitHub Pages</p>
+        </div>
+
+        <div class="guide-box">
+            <!-- Tabs for Guide -->
+            <div class="guide-tabs">
+                <button class="guide-tab-btn active" data-tab="terminal">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span data-i18n="tab-cli">Dùng Git CLI (Dòng lệnh)</span>
+                </button>
+                <button class="guide-tab-btn" data-tab="web">
+                    <i class="fa-solid fa-globe"></i>
+                    <span data-i18n="tab-web">Dùng GitHub Web (Không code)</span>
+                </button>
+            </div>
+
+            <!-- Tab 1: Terminal Guide -->
+            <div class="guide-content-panel active" id="panel-terminal">
+                <div class="stepper">
+                    <!-- Step 1 -->
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-details">
+                            <h3 data-i18n="guide-cli-s1-title">Tạo Repository mới trên GitHub</h3>
+                            <p data-i18n="guide-cli-s1-desc">Truy cập github.com, đăng nhập tài khoản. Nhấn nút "New" (Mới) để tạo một repository mới. Đặt tên kho lưu trữ tùy ý (ví dụ: football-stars), chọn chế độ Public (Công khai) và KHÔNG tích chọn tạo file README hay .gitignore.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-details">
+                            <h3 data-i18n="guide-cli-s2-title">Khởi tạo Git và Commit mã nguồn tại máy tính</h3>
+                            <p data-i18n="guide-cli-s2-desc">Mở terminal/cmd tại thư mục chứa code của bạn, và chạy chuỗi lệnh sau để khởi tạo git cục bộ:</p>
+                            <div class="terminal-block">
+                                <div class="terminal-header">
+                                    <div class="terminal-dots">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="terminal-title">Terminal / Git Bash</span>
+                                    <button class="copy-btn" onclick="copyCode('git-init-code')">
+                                        <i class="fa-regular fa-copy"></i> Copy
+                                    </button>
+                                </div>
+                                <div class="terminal-code">
+                                    <code id="git-init-code">git init
+git add .
+git commit -m "Initial commit of Football Stars Hub"
+git branch -M main</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-details">
+                            <h3 data-i18n="guide-cli-s3-title">Liên kết và Đẩy code lên GitHub</h3>
+                            <p data-i18n="guide-cli-s3-desc">Sao chép dòng lệnh liên kết từ trang GitHub repository bạn vừa tạo và chạy lệnh sau (thay thế URL bằng link repo của bạn):</p>
+                            <div class="terminal-block">
+                                <div class="terminal-header">
+                                    <div class="terminal-dots">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="terminal-title">Terminal</span>
+                                    <button class="copy-btn" onclick="copyCode('git-push-code')">
+                                        <i class="fa-regular fa-copy"></i> Copy
+                                    </button>
+                                </div>
+                                <div class="terminal-code">
+                                    <code id="git-push-code">git remote add origin https://github.com/USERNAME/football-stars.git
+git push -u origin main</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-details">
+                            <h3 data-i18n="guide-cli-s4-title">Kích hoạt trang web (GitHub Pages)</h3>
+                            <p data-i18n="guide-cli-s4-desc">Tại kho lưu trữ của bạn trên GitHub: Vào Settings (Cài đặt) -> Pages (Trang). Ở mục "Build and deployment", chọn Source là "Deploy from a branch", chọn branch là "main" và thư mục "/root". Nhấn Save (Lưu). Chờ 1-2 phút, bạn sẽ nhận được đường link trang web hoạt động trực tiếp!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Web Guide -->
+            <div class="guide-content-panel" id="panel-web">
+                <div class="stepper">
+                    <!-- Step 1 -->
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-details">
+                            <h3 data-i18n="guide-web-s1-title">Tạo Repository mới và chọn Add Files</h3>
+                            <p data-i18n="guide-web-s1-desc">Truy cập github.com và tạo repository mới. Tích chọn "Add a README file" để khởi tạo kho chứa ngay lập tức. Sau đó, nhấn vào nút "Add file" -> Chọn "Upload files".</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-details">
+                            <h3 data-i18n="guide-web-s2-title">Kéo thả các tệp tin của bạn</h3>
+                            <p data-i18n="guide-web-s2-desc">Kéo và thả các tệp tin trong máy của bạn (index.html, style.css, script.js) trực tiếp vào vùng tải lên của trình duyệt. Nhấn "Commit changes" (Xác nhận thay đổi) ở bên dưới để lưu file lên GitHub.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-details">
+                            <h3 data-i18n="guide-web-s3-title">Cấu hình GitHub Pages</h3>
+                            <p data-i18n="guide-web-s3-desc">Chuyển sang tab Settings (Cài đặt) của repository -> Chọn menu Pages (Trang) ở thanh bên trái. Đảm bảo nhánh chạy là "main" và nhấn Save. GitHub sẽ tự động tạo URL trang web cho bạn có cấu trúc: https://username.github.io/tên-repository/</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Detailed Player Info -->
+    <div class="modal-overlay" id="player-modal">
+        <div class="modal-content">
+            <button class="modal-close-btn" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-hero">
+                <div class="modal-header-text">
+                    <span class="modal-subtitle" id="modal-player-meta">Tiền đạo | Argentina</span>
+                    <h2 class="modal-title" id="modal-player-name">Lionel Messi</h2>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section-title" data-i18n="modal-title-bio">Tiểu sử</div>
+                <p class="modal-bio" id="modal-player-bio">Tiểu sử chi tiết cầu thủ...</p>
+
+                <div class="modal-section-title" data-i18n="modal-title-stats">Chỉ số chi tiết</div>
+                <div class="stats-detail-grid" id="modal-player-stats">
+                    <!-- Dynamic stats filled by script.js -->
+                </div>
+
+                <div class="modal-section-title" data-i18n="modal-title-achieve">Thành tựu chính</div>
+                <div class="achievements-container" id="modal-player-achievements">
+                    <!-- Dynamic achievement badges filled by script.js -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#hero" data-i18n="nav-home">Trang chủ</a>
+                <a href="#players" data-i18n="nav-players">Cầu thủ</a>
+                <a href="#compare" data-i18n="nav-compare">So sánh</a>
+                <a href="#github-guide" data-i18n="nav-guide">Hướng dẫn GitHub</a>
+            </div>
+            <p>© 2026 Football Stars Hub. Created with <i class="fa-solid fa-heart heart-icon"></i> for football fans.</p>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
